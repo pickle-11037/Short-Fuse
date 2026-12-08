@@ -29,6 +29,19 @@ public class ScreenManager : MonoBehaviour
         currentScreen = newScreen;
     }
 
+    public void ResetScreen(ScreenBounds screen, Vector2 position)
+    {
+        ReleaseBlockedZone();
+
+        physicsStepsRemaining = 0;
+
+        SetCurrentScreen(screen);
+
+        Vector2 cameraPosition = cameraFollow.ClampToScreen(position, screen);
+
+        cameraFollow.SetCameraPosition(cameraPosition);
+    }
+
     private void BlockZone(ScreenTravelZone zone)
     {
         ReleaseBlockedZone();

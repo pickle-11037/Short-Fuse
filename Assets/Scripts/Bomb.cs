@@ -66,6 +66,13 @@ public class Bomb : MonoBehaviour
         {
             if (hit == null) continue;
 
+            Enemy enemy = hit.GetComponentInParent<Enemy>();
+            if (enemy != null)
+            {
+                enemy.Defeat();
+                continue;
+            }
+
             Destructible destructible = hit.GetComponentInParent<Destructible>();
             if (destructible != null && processedDestructibles.Add(destructible))
                 destructible.DestroyObject();
